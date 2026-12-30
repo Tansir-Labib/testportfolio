@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tansir Labib</title>
+  <meta name="description" content="Tansir Labib — software, security, and custom PC builds. Final-year CSE student in Dhaka.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M18 22h28M32 22v24' stroke='%23f4f3f1' stroke-width='5' stroke-linecap='square'/%3E%3Crect x='43' y='40' width='8' height='8' fill='%23e01e2b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+  <a class="skip-link" href="#work">Skip to work</a>
+  <div id="scrollBar" aria-hidden="true"></div>
+
+  <!-- Minimal Full-Width Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Tansir Labib home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Tansir Labib</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Sections">
+        <span class="nav-line" id="navLine" aria-hidden="true"></span>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#builds" data-nav="builds">Builds</a>
+        <a href="#stack" data-nav="stack">Stack</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#terminal" data-nav="terminal">Terminal</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cmd-btn" id="openCmd" type="button" aria-label="Search (Command K)" aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button class="theme-btn" id="themeBtn" type="button" role="switch" aria-checked="true" aria-label="Dark mode">
+          <span class="theme-dot" aria-hidden="true"></span>
+        </button>
+
+        <a class="nav-cta" href="#contact">Contact ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Scroll-Linked 3D PC Assembly + Minimal Bold Chapters -->
+    <section class="hero-assembly" id="top">
+      <div class="container assembly-grid">
+        <!-- Sticky 3D PC Stage -->
+        <div class="rig-col">
+          <div class="rig-stage" id="rigStage" aria-label="Interactive 3D PC assembly">
+            <div class="rig-top-meta">
+              <span id="rigStageLabel">01 / 06 — Mainboard</span>
+              <span id="rigAngleLabel">Drag to spin</span>
+            </div>
+
+            <div class="rig-model" id="rigModel"></div>
+
+            <div class="thermal-readout" aria-hidden="true">
+              <span>VRM 54°C</span>
+              <span>CPU 68°C</span>
+              <span>GPU 62°C</span>
+              <span>LOOP 34°C</span>
+            </div>
+
+            <div class="rig-controls">
+              <div class="stage-rail" id="stageRail" role="group" aria-label="Jump to assembly layer"></div>
+              <div class="rig-actions">
+                <span class="rig-active-name" id="rigActiveName">Mainboard</span>
+                <div class="rig-btns">
+                  <button type="button" id="explodeBtn" aria-pressed="false">Explode</button>
+                  <button type="button" id="thermalBtn" aria-pressed="false">Thermal</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Chapters that build the PC piece by piece -->
+        <div class="chapters">
+          <div class="ch ch-hero">
+            <div class="avatar-row">
+              <img class="avatar" id="heroPhoto" alt="Tansir Labib">
+              <span class="loc-line">Dhaka, Bangladesh</span>
+            </div>
+            <h1 class="display-xl">Tansir<br>Labib<span class="red">.</span></h1>
+            <p class="hero-lead">I write software, secure systems, and build custom PCs. Scroll to watch one come together.</p>
+            <div class="hero-actions">
+              <a class="btn btn-red" href="#work">See projects ↓</a>
+              <a class="btn btn-line" href="#contact">Contact ↗</a>
+            </div>
+          </div>
+
+          <div class="ch">
+            <span class="ch-idx">02 · Processor</span>
+            <h2>Who I am</h2>
+            <p>Final-year computer science student at Daffodil International University. Spent a year leading custom PC builds at PC Builder Bangladesh.</p>
+            <a class="text-link" href="#about">Read background ↓</a>
+          </div>
+
+          <div class="ch">
+            <span class="ch-idx">03 · Memory</span>
+            <h2>What I use</h2>
+            <p>Python, C++, Dart, Kotlin, and C#. FastAPI, Flutter, OpenCV, Linux, and MikroTik.</p>
+            <a class="text-link" href="#stack">Full stack ↓</a>
+          </div>
+
+          <div class="ch">
+            <span class="ch-idx">04 · Graphics Cards</span>
+            <h2>What I built</h2>
+            <div class="ch-rows" id="heroProjectRows"></div>
+          </div>
+
+          <div class="ch ch-last">
+            <span class="ch-idx">05–06 · Cooling &amp; Ports</span>
+            <h2>Builds &amp; contact</h2>
+            <p>27 PC build videos on camera and behind the scenes. Ready to talk software, systems, or hardware.</p>
+            <div class="hero-actions">
+              <a class="btn btn-line" href="#builds">PC builds ↓</a>
+              <a class="btn btn-red" href="#contact">Get in touch ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK: Hex-inspired Bold Minimal Index + Grid Toggle -->
+    <section class="section section-work" id="work">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="display-lg">Selected<br>Work<span class="red">.</span></h2>
+          <div class="work-side">
+            <p class="sec-note">Every project includes a working browser simulation and an architecture breakdown.</p>
+            <div class="work-tools">
+              <div class="view-switch" role="group" aria-label="View mode">
+                <button type="button" data-view="row" aria-pressed="true">Row index</button>
+                <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+              </div>
+              <div class="mini-filters" id="projectFilters" role="group" aria-label="Filter projects"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Default Bold Index View -->
+        <div class="work-index" id="workIndex">
+          <div class="index-rows" id="indexRows"></div>
+          <aside class="index-preview" id="indexPreview" aria-live="polite"></aside>
+        </div>
+
+        <!-- Grid View -->
+        <div class="work-grid" id="workGrid" hidden></div>
+      </div>
+    </section>
+
+    <!-- PC BUILDS: Full-Bleed Dark Contrast Band -->
+    <section class="section section-builds" id="builds">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="display-lg">PC<br>Builds<span class="red">.</span></h2>
+          <div class="work-side">
+            <p class="sec-note">Built, planned, and project-managed — from compatibility and scripting to thumbnails and on-camera hosting.</p>
+            <span class="count-line" id="buildsCount">4 featured · 27 total</span>
+          </div>
+        </div>
+
+        <div class="theater">
+          <div class="theater-stage" id="theaterStage"></div>
+          <aside class="theater-meta" id="theaterMeta" aria-live="polite"></aside>
+        </div>
+
+        <div class="feat-row" id="featuredStrip" role="group" aria-label="Featured videos"></div>
+
+        <details class="archive" id="archiveDrawer">
+          <summary>
+            <span>All 23 more videos</span>
+            <span class="archive-num" id="archiveCount">23 videos</span>
+          </summary>
+          <div class="archive-inner">
+            <div class="archive-bar">
+              <div class="mini-filters" id="videoFilters" role="group" aria-label="Filter videos"></div>
+              <input type="search" class="archive-search" id="videoSearch" placeholder="Search RTX 5090, Ryzen, ITX…" aria-label="Search videos">
+            </div>
+            <div class="archive-grid" id="archiveGrid"></div>
+            <p class="empty-msg" id="archiveEmpty" hidden>Nothing matches that filter.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- STACK: Clean Minimal 3-Column Hairline Rack + Live Trace -->
+    <section class="section section-stack" id="stack">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="display-lg">Stack<span class="red">.</span></h2>
+          <p class="sec-note">Pick any tool to see which projects use it.</p>
+        </div>
+
+        <div class="stack-cols" id="stackCols"></div>
+
+        <div class="trace-bar" id="traceBar" role="status" aria-live="polite">
+          <span>No tool selected.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT: Calm Editorial 2-Column Split (Human, Understated Copy) -->
+    <section class="section section-about" id="about">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="display-lg">About<span class="red">.</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-main">
+            <p class="about-copy">
+              Final-year computer science student at Daffodil International University in Dhaka. From May 2025 to May 2026, I led the build team at PC Builder Bangladesh — assembling flagship rigs, checking compatibility, and managing technical video guides.
+            </p>
+            <p class="about-copy muted">
+              I like work close to the machine: biometrics, Android internals, hypervisor security, Linux, networking, and custom watercooled hardware.
+            </p>
+
+            <div class="timeline">
+              <article class="tl-row">
+                <span class="tl-date">May 2025 — May 2026</span>
+                <h3>Head of Build Team &amp; Technical Executive</h3>
+                <p class="tl-org">PC Builder Bangladesh</p>
+                <p>Led custom PC assembly and hardware analysis, wrote technical breakdowns, and managed flagship build videos.</p>
+              </article>
+              <article class="tl-row">
+                <span class="tl-date">Final Year · BSc</span>
+                <h3>BSc in Computer Science &amp; Engineering</h3>
+                <p class="tl-org">Daffodil International University, Dhaka</p>
+                <p>Software engineering, biometrics, computer vision, networking, and systems security.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="about-side">
+            <div class="intro-box">
+              <div class="intro-top">
+                <span>Hear it from me</span>
+                <a href="https://youtu.be/b039Th35NSk" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+              </div>
+              <div class="intro-frame" id="introFrame"></div>
+            </div>
+
+            <div class="next-list" id="nextList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMINAL: Clean Full-Width LabibOS Shell -->
+    <section class="section section-terminal" id="terminal">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="display-lg">Terminal<span class="red">.</span></h2>
+          <p class="sec-note">Type <code>help</code>, <code>neofetch</code>, or <code>open chinho</code>. Tab autocompletes.</p>
+        </div>
+
+        <div class="term-window">
+          <div class="term-head">
+            <span>tansir@labib-os: ~</span>
+            <div class="term-chips" id="termChips"></div>
+          </div>
+          <div class="term-out" id="termOut" role="log" aria-live="polite"></div>
+          <form class="term-form" id="termForm" autocomplete="off">
+            <label for="termInput">$</label>
+            <input id="termInput" type="text" autocapitalize="off" spellcheck="false" placeholder="help">
+            <button type="submit">Run</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT: Bold Dark Statement Finale (Hex-inspired Minimal Conversion) -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-grid">
+            <div class="contact-left">
+              <h2 class="display-xl">Let’s<br>talk<span class="red">.</span></h2>
+              <p class="contact-copy">Open to software roles, collaborations, and custom PC builds in Dhaka or remote.</p>
+
+              <div class="email-pill">
+                <span>tansir.labib@gmail.com</span>
+                <button type="button" id="copyEmailBtn">Copy</button>
+              </div>
+
+              <div class="social-links" id="socialLinks"></div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+              <div class="topic-row" id="topicRow" role="group" aria-label="Inquiry topic"></div>
+
+              <div class="field-pair">
+                <label class="f-field">
+                  <span>Name</span>
+                  <input type="text" id="cfName" placeholder="Your name">
+                </label>
+                <label class="f-field">
+                  <span>Email</span>
+                  <input type="email" id="cfEmail" placeholder="you@domain.com">
+                </label>
+              </div>
+
+              <label class="f-field">
+                <span>Subject</span>
+                <input type="text" id="cfSubject" placeholder="Subject">
+              </label>
+
+              <label class="f-field">
+                <span>Message</span>
+                <textarea id="cfMessage" rows="6" placeholder="Write your message…"></textarea>
+              </label>
+
+              <div class="form-actions">
+                <a class="btn btn-white" id="mailtoBtn" href="mailto:tansir.labib@gmail.com">Send email ↗</a>
+                <button class="btn btn-dark-line" type="button" id="copyMsgBtn">Copy message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© 2026 Tansir Labib</span>
+      <div class="footer-nav">
+        <a href="#work">Work</a>
+        <a href="#builds">Builds</a>
+        <a href="#stack">Stack</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#top" class="red">↑ Top</a>
+      </div>
+    </div>
+    <div class="footer-mark" aria-hidden="true">TANSIR LABIB</div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="#top" data-nav="top">Rig</a>
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#builds" data-nav="builds">Builds</a>
+    <a href="#stack" data-nav="stack">Stack</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+
+  <!-- Project Interactive Lab Modal -->
+  <dialog class="lab-dialog" id="labDialog" aria-labelledby="dlgTitle"></dialog>
+
+  <!-- Command Palette (⌘K / Ctrl+K / /) -->
+  <dialog class="cmd-dialog" id="cmdDialog" aria-label="Search">
+    <div class="cmd-top">
+      <input type="text" id="cmdInput" placeholder="Search projects, videos, stack, sections…" aria-label="Search" autocomplete="off">
+      <button type="button" id="cmdClose">Esc</button>
+    </div>
+    <div class="cmd-list" id="cmdList" role="listbox"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
