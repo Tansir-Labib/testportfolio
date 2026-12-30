@@ -84,10 +84,10 @@ code { font-family: var(--font-mono); color: var(--red-hi); font-size: 0.92em; }
 .display-xl { font-size: clamp(54px, 8.2vw, 112px); font-weight: 700; text-transform: uppercase; line-height: 0.92; letter-spacing: -0.03em; }
 .display-lg { font-size: clamp(42px, 6.2vw, 84px); font-weight: 700; text-transform: uppercase; line-height: 0.95; letter-spacing: -0.025em; }
 
-.section { padding-block: clamp(72px, 9vw, 124px); scroll-margin-top: calc(var(--hdr) + 8px); }
+.section { padding-block: clamp(56px, 7vw, 94px); scroll-margin-top: calc(var(--hdr) + 8px); }
 .sec-head {
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 28px;
-  flex-wrap: wrap; padding-bottom: clamp(28px, 4vw, 48px);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+  flex-wrap: wrap; padding-bottom: clamp(22px, 3vw, 38px);
   border-bottom: 1px solid var(--line);
 }
 .work-side { display: grid; gap: 16px; justify-items: end; text-align: right; max-width: 440px; }
@@ -209,13 +209,13 @@ code { font-family: var(--font-mono); color: var(--red-hi); font-size: 0.92em; }
 .rig-col { grid-column: 2; grid-row: 1; min-width: 0; }
 
 .ch {
-  min-height: 68svh;
+  min-height: 58svh;
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-  padding: 36px 0; transition: opacity 0.35s ease;
+  padding: 28px 0; transition: opacity 0.35s ease;
 }
 .ch.dim { opacity: 0.56; }
-.ch-hero { min-height: calc(100svh - var(--hdr)); padding-top: 24px; padding-bottom: 48px; }
-.ch-last { min-height: 62svh; padding-bottom: 72px; }
+.ch-hero { min-height: calc(100svh - var(--hdr)); padding-top: 24px; padding-bottom: 40px; }
+.ch-last { min-height: 52svh; padding-bottom: 56px; }
 
 .avatar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
 .avatar {
@@ -225,7 +225,7 @@ code { font-family: var(--font-mono); color: var(--red-hi); font-size: 0.92em; }
 }
 .loc-line { font: 500 12.5px var(--font-mono); color: var(--mut); letter-spacing: 0.04em; }
 
-.hero-lead { font-size: clamp(17px, 1.8vw, 21px); color: var(--mut); max-width: 34ch; margin: 22px 0 28px; }
+.hero-lead { font-size: clamp(18px, 2vw, 22px); color: var(--mut); max-width: 28ch; margin: 18px 0 26px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .ch-idx { font: 600 11.5px var(--font-mono); color: var(--red-hi); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
