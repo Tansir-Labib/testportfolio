@@ -82,7 +82,7 @@
   const navLine = $('#navLine');
   const navLinks = $$('.primary-nav a');
   const dockLinks = $$('.mobile-dock a');
-  const secs = ['top', 'work', 'builds', 'stack', 'about', 'terminal', 'contact'];
+  const secs = ['top', 'work', 'builds', 'stack', 'terminal', 'about', 'contact'];
   let activeSec = 'top';
 
   function placeLine(id) {
@@ -230,6 +230,7 @@
     if (stageIdx !== lastUi) {
       lastUi = stageIdx;
       $('#rigStageLabel').textContent = `0${stageIdx + 1} / 06 — ${PARTS[stageIdx].name}`;
+      $('#rigAngleLabel').textContent = stageIdx === 0 && !moved ? '↓ Scroll to assemble' : 'Drag to spin';
       $('#rigActiveName').textContent = PARTS[stageIdx].name;
       $$('[data-rail]').forEach((b, j) => {
         b.classList.toggle('current', j === stageIdx);
@@ -516,7 +517,7 @@
     $('#theaterMeta').innerHTML = `
       <span class="vid-tag">${esc(curVid.label || 'Build video')}</span>
       <h3>${esc(curVid.title)}</h3>
-      <p class="theater-credit">${esc(curVid.credit || 'Built and managed by Tansir.')}</p>
+      <p class="theater-credit">${esc(curVid.credit || 'Built · edited · managed')}</p>
       <div class="theater-btns">
         <button type="button" class="btn btn-red btn-sm" id="mPlay">${playing ? 'Replay' : 'Play here ▶'}</button>
         <a class="btn btn-dark-line btn-sm" href="${yUrl(curVid.id)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
@@ -576,7 +577,7 @@
     bar.innerHTML = m.length
       ? `<div><strong>${esc(s)}</strong> — used in ${m.length} ${m.length === 1 ? 'project' : 'projects'}</div><div class="trace-links">${m.map(p => `<button type="button" data-open-lab="${esc(p.id)}">${esc(p.n)} ↗</button>`).join('')}<button type="button" class="trace-clear" id="clSk">Clear</button></div>`
       : `<div><strong>${esc(s)}</strong> — used outside these 4 featured labs.</div><button type="button" class="trace-clear" id="clSk">Clear</button>`;
-    $('#clSk').onclick = () => { $$('[data-sk]').forEach(b => b.setAttribute('aria-pressed', 'false')); bar.innerHTML = `<span>No tool selected.</span>`; };
+    $('#clSk').onclick = () => { $$('[data-sk]').forEach(b => b.setAttribute('aria-pressed', 'false')); bar.innerHTML = `<span>Select a tool.</span>`; };
   }
   $$('[data-sk]').forEach(b => b.onclick = () => pickSkill(b.dataset.sk));
 
@@ -662,7 +663,7 @@
     const q = cmdI.value.trim().toLowerCase(), has = s => !q || s.toLowerCase().includes(q);
     hits = [];
     DATA.projects.filter(p => has(`${p.n} ${p.k} ${p.t.join(' ')}`)).forEach(p => hits.push({ g: 'Projects', l: p.n, s: 'Open lab', run: () => openLab(p.id) }));
-    [['Rig & Intro', 'top'], ['Work', 'work'], ['PC Builds', 'builds'], ['Stack', 'stack'], ['About', 'about'], ['Terminal', 'terminal'], ['Contact', 'contact']].filter(([n]) => has(n)).forEach(([n, id]) => hits.push({ g: 'Sections', l: n, s: `#${id}`, run: () => jumpTo(id) }));
+    [['Rig', 'top'], ['Work', 'work'], ['Builds', 'builds'], ['Stack', 'stack'], ['Terminal', 'terminal'], ['About', 'about'], ['Contact', 'contact']].filter(([n]) => has(n)).forEach(([n, id]) => hits.push({ g: 'Sections', l: n, s: `#${id}`, run: () => jumpTo(id) }));
     Object.values(DATA.skills).flat().filter(has).slice(0, q ? 16 : 5).forEach(sk => hits.push({ g: 'Stack', l: sk, s: 'Trace', run: () => { jumpTo('stack'); pickSkill(sk); } }));
     DATA.videos.filter(v => has(v.title)).slice(0, q ? 10 : 3).forEach(v => hits.push({ g: 'Videos', l: v.title, s: 'Play', run: () => { curVid = v; playing = true; drawTheater(); drawFeatured(); jumpTo('builds'); } }));
     [['Toggle dark/light', toggleTheme], ['Copy email', () => copy(DATA.profile.email, 'Email copied')], ['Pause / resume motion', () => { paused = !paused; document.body.toggleAttribute('data-still', paused); toast(paused ? 'Motion paused' : 'Motion on'); }]].filter(([n]) => has(n)).forEach(([n, fn]) => hits.push({ g: 'Actions', l: n, s: '', run: fn }));
