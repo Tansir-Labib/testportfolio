@@ -9,6 +9,67 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pt = { x: innerWidth / 2, y: innerHeight / 2 };
+  addEventListener('pointerdown', e => { pt = { x: e.clientX, y: e.clientY }; }, true);
+
+  /* Background PCB trace canvas (subtle crimson cursor reactivity from v1) */
+  const pcb = $('#pcbBg');
+  const pctx = pcb.getContext('2d');
+  let pW = 0, pH = 0, trs = [], ptr = { x: -999, y: -999 }, pClk = 0, pLast = 0;
+  function sizePcb() {
+    pW = pcb.width = innerWidth; pH = pcb.height = innerHeight; trs = [];
+    for (let i = 0; i < Math.max(7, Math.floor(pW / 165)); i++) {
+      const a = Math.random() * pW | 0, b = Math.random() * pH | 0;
+      const l = 60 + Math.random() * 120, m = 30 + Math.random() * 50, d = i % 2 ? 1 : -1;
+      trs.push({ p: [[a, b], [a + l * d, b], [a + (l + m) * d, b + m], [a + (l + m) * d, b + m + l]], o: Math.random() });
+    }
+  }
+  addEventListener('resize', sizePcb);
+  addEventListener('pointermove', e => { ptr = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  sizePcb();
+  function drawPcb(ms) {
+    if (!paused) pClk += Math.min(50, ms - pLast) / 1000;
+    pLast = ms;
+    const cs = getComputedStyle(document.body);
+    const lc = cs.getPropertyValue('--line').trim(), rc = cs.getPropertyValue('--red').trim();
+    pctx.clearRect(0, 0, pW, pH);
+    trs.forEach(t => {
+      const near = t.p.some(p => Math.hypot(p[0] - ptr.x, p[1] - ptr.y) < 150);
+      pctx.lineWidth = near ? 1.5 : 1.1;
+      pctx.strokeStyle = near ? rc : lc;
+      pctx.globalAlpha = near ? 0.55 : 0.22;
+      pctx.beginPath(); t.p.forEach((p, i) => i ? pctx.lineTo(...p) : pctx.moveTo(...p)); pctx.stroke();
+      [t.p[0], t.p[3]].forEach(p => { pctx.beginPath(); pctx.arc(p[0], p[1], 3, 0, 7); pctx.stroke(); });
+      const f = ((t.o + pClk * 0.12) % 1) * 3, i = f | 0, k = f - i, A = t.p[i], B = t.p[i + 1];
+      pctx.globalAlpha = near ? 0.95 : 0.6; pctx.fillStyle = rc;
+      pctx.beginPath(); pctx.arc(A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, 2.3, 0, 7); pctx.fill();
+    });
+    pctx.globalAlpha = 1;
+    requestAnimationFrame(drawPcb);
+  }
+  requestAnimationFrame(drawPcb);
+
+  /* Magnetic buttons & avatar 3D tilt + spotlight sheen */
+  function bindMagnetic(el) {
+    el.addEventListener('pointermove', e => {
+      if (paused || e.pointerType !== 'mouse') return;
+      const r = el.getBoundingClientRect();
+      el.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.28}px`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.translate = ''; });
+  }
+  $$('.btn, .nav-cta').forEach(bindMagnetic);
+
+  const av = $('#avatarWrap');
+  if (av) {
+    av.onpointermove = e => {
+      if (paused || e.pointerType !== 'mouse') return;
+      const r = av.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      av.style.setProperty('--gx', `${x}px`); av.style.setProperty('--gy', `${y}px`);
+      av.style.transform = `perspective(500px) rotateX(${(0.5 - y / r.height) * 14}deg) rotateY(${(x / r.width - 0.5) * 14}deg)`;
+    };
+    av.onpointerleave = () => { av.style.transform = ''; av.style.setProperty('--gx', '-120px'); };
+  }
 
   const ICO = {
     'Python': 'python', 'C++': 'cplusplus', 'C': 'c', 'Java': 'java', 'Kotlin': 'kotlin',
@@ -146,11 +207,11 @@
   const stageRail = $('#stageRail');
   stageRail.innerHTML = PARTS.map((p, i) => `<button type="button" data-rail="${i}"><i></i><span>${p.key}</span></button>`).join('');
 
-  // Map 5 chapters onto 6 assembly stages (chapter 4 brings GPUs + cooling; chapter 5 locks I/O)
-  const lv = PARTS.map((_, i) => (i === 0 ? 1 : 0));
+  // Map 4 compact chapters onto 6 PC parts (Ch0 locks Mainboard + CPU right under the name!)
+  const lv = PARTS.map((_, i) => (i <= 1 ? 1 : 0));
   let exploded = false, thermal = false, spin = 0, spinVel = 0, rz = -40, fit = 0, drag = null, moved = false, hoverPart = null, lastUi = -1;
 
-  const chJumpTargets = [0, 1, 2, 3, 4, 4];
+  const chJumpTargets = [0, 0, 1, 2, 3, 3];
   $$('[data-rail]').forEach(b => {
     const i = +b.dataset.rail;
     b.onclick = () => chs[chJumpTargets[i]].scrollIntoView({ behavior: paused ? 'auto' : 'smooth', block: 'center' });
@@ -214,10 +275,10 @@
       if (r.top < H * 0.62) activeCh = i;
       return Math.max(0, Math.min(1, (H * 0.92 - r.top) / (H * 0.45)));
     });
-    // Map scroll progress cleanly across all 6 PC parts
-    const goals = [1, chProg[1], chProg[2], chProg[3], Math.max(0, (chProg[3] - 0.35) / 0.65), chProg[4]];
+    // Map scroll progress across 4 chapters (Board + CPU start assembled)
+    const goals = [1, 1, chProg[1], chProg[2], Math.max(0, (chProg[2] - 0.35) / 0.65), chProg[3]];
     let all = 0;
-    for (let i = 1; i < 6; i++) {
+    for (let i = 2; i < 6; i++) {
       const g = exploded || paused ? 1 : goals[i];
       lv[i] += (g - lv[i]) * (exploded || paused ? 1 : 0.1);
       all += lv[i];
@@ -226,7 +287,7 @@
     chs.forEach((c, i) => c.classList.toggle('dim', !paused && i !== activeCh));
 
     const stageIdx = hoverPart !== null ? hoverPart
-      : activeCh === 0 ? 0 : activeCh === 1 ? 1 : activeCh === 2 ? 2 : activeCh === 3 ? 3 : 5;
+      : activeCh === 0 ? 1 : activeCh === 1 ? 2 : activeCh === 2 ? 3 : 5;
     if (stageIdx !== lastUi) {
       lastUi = stageIdx;
       $('#rigStageLabel').textContent = `0${stageIdx + 1} / 06 — ${PARTS[stageIdx].name}`;
@@ -339,6 +400,19 @@
 
     $('#workIndex').hidden = pView !== 'row';
     $('#workGrid').hidden = pView !== 'grid';
+
+    // Mouse-reactive 3D tilt + spotlight on grid project cards
+    $$('#workGrid .p-card').forEach(c => {
+      c.onpointermove = e => {
+        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--mx', `${x}px`); c.style.setProperty('--my', `${y}px`);
+        if (!paused && e.pointerType === 'mouse') {
+          c.style.transform = `perspective(800px) rotateX(${(0.5 - y / r.height) * 5.5}deg) rotateY(${(x / r.width - 0.5) * 5.5}deg)`;
+        }
+      };
+      c.onpointerleave = () => { c.style.transform = ''; c.style.setProperty('--mx', '-300px'); };
+    });
+    $$('#workGrid .btn, #indexPreview .btn').forEach(bindMagnetic);
   }
 
   $$('[data-pf]').forEach(b => b.onclick = () => {
@@ -490,7 +564,14 @@
       $$('.arch-node', labDialog).forEach(x => x.setAttribute('aria-pressed', String(x === n)));
       const j = +n.dataset.step; $('#aDet', labDialog).innerHTML = `<b>0${j + 1} — ${esc(p.f[j][0])}</b><p>${esc(p.f[j][1])}</p>`;
     });
-    if (!labDialog.open) labDialog.showModal();
+    if (!labDialog.open) {
+      labDialog.style.animation = 'none';
+      labDialog.showModal();
+      const r = labDialog.getBoundingClientRect();
+      labDialog.style.transformOrigin = `${pt.x - r.left}px ${pt.y - r.top}px`;
+      labDialog.offsetWidth;
+      labDialog.style.animation = '';
+    }
     DEMO[p.id]($('#dHost', labDialog));
   }
   labDialog.onclick = e => { if (e.target === labDialog) labDialog.close(); };
@@ -607,7 +688,7 @@
     if (l === 'clear') { tOut.innerHTML = ''; return; }
     if (l === 'neofetch') return log(c, neo());
     if (l === 'help') return log(c, 'neofetch, whoami, projects, skills, open <id>, theme <dark|light>, clear');
-    if (l === 'whoami') return log(c, 'Tansir Labib — final-year CSE at DIU, former build team lead at PC Builder Bangladesh.', true);
+    if (l === 'whoami') return log(c, 'Tansir Labib — BSc CSE graduate (DIU), former build team lead at PC Builder Bangladesh.', true);
     if (l === 'projects') return log(c, DATA.projects.map(p => `${p.id.padEnd(8)} — ${p.n}`).join('\n'));
     if (l === 'skills') return log(c, Object.values(DATA.skills).flat().join(', '));
     if (l === 'theme light' || l === 'theme dark') { setTheme(l.split(' ')[1]); return log(c, `Theme set to ${l.split(' ')[1]}.`, true); }
@@ -655,39 +736,102 @@
   setTopic(curTopic);
 
   /* =====================================================================
-     COMMAND PALETTE (⌘K / Ctrl+K / /)
+     COMMAND PALETTE — Morph-out-of-button popup + sliding pill (from v1!)
      ===================================================================== */
   const cmdD = $('#cmdDialog'), cmdI = $('#cmdInput'), cmdL = $('#cmdList');
-  let hits = [], sel = 0;
-  function listCmd() {
+  const EASE = 'cubic-bezier(.22,1,.36,1)';
+  let hits = [], sel = 0, cmdBusy = false;
+
+  function cmdShape() {
+    const b = $('#openCmd').getBoundingClientRect();
+    const p = cmdD.getBoundingClientRect();
+    const dx = b.left + b.width / 2 - (p.left + p.width / 2);
+    const dy = b.top - p.top;
+    const x = Math.max(0, (p.width - b.width) / 2);
+    const h = Math.max(0, p.height - b.height);
+    return { transform: `translate(${dx}px,${dy}px)`, clipPath: `inset(0px ${x}px ${h}px ${x}px round 10px)` };
+  }
+  const cmdFull = { transform: 'translate(0px,0px)', clipPath: 'inset(0px 0px 0px 0px round 18px)' };
+
+  function openCmd() {
+    if (cmdD.open || labDialog.open || cmdBusy) return;
+    cmdI.value = '';
+    cmdD.showModal();
+    listCmd(true);
+    cmdI.focus({ preventScroll: true });
+    if (!paused) cmdD.animate([cmdShape(), cmdFull], { duration: 540, easing: EASE });
+  }
+
+  function closeCmd(then) {
+    if (!cmdD.open || cmdBusy) return;
+    const done = () => { cmdD.close(); cmdD.classList.remove('out'); cmdBusy = false; if (then) then(); };
+    if (paused) return done();
+    cmdBusy = true;
+    cmdD.classList.add('out');
+    cmdD.animate([cmdFull, cmdShape()], { duration: 340, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' }).finished.then(a => { done(); a.cancel(); });
+  }
+
+  function listCmd(first = false) {
     const q = cmdI.value.trim().toLowerCase(), has = s => !q || s.toLowerCase().includes(q);
     hits = [];
-    DATA.projects.filter(p => has(`${p.n} ${p.k} ${p.t.join(' ')}`)).forEach(p => hits.push({ g: 'Projects', l: p.n, s: 'Open lab', run: () => openLab(p.id) }));
-    [['Rig', 'top'], ['Work', 'work'], ['Builds', 'builds'], ['Stack', 'stack'], ['Terminal', 'terminal'], ['About', 'about'], ['Contact', 'contact']].filter(([n]) => has(n)).forEach(([n, id]) => hits.push({ g: 'Sections', l: n, s: `#${id}`, run: () => jumpTo(id) }));
-    Object.values(DATA.skills).flat().filter(has).slice(0, q ? 16 : 5).forEach(sk => hits.push({ g: 'Stack', l: sk, s: 'Trace', run: () => { jumpTo('stack'); pickSkill(sk); } }));
+    DATA.projects.filter(p => has(`${p.n} ${p.k} ${p.t.join(' ')}`)).forEach(p => hits.push({ g: 'Projects', l: p.n, s: p.k, run: () => openLab(p.id) }));
+    Object.values(DATA.skills).flat().filter(has).slice(0, q ? 16 : 8).forEach(sk => hits.push({ g: 'Stack', chip: 1, l: sk, s: '', run: () => { jumpTo('stack'); pickSkill(sk); } }));
     DATA.videos.filter(v => has(v.title)).slice(0, q ? 10 : 3).forEach(v => hits.push({ g: 'Videos', l: v.title, s: 'Play', run: () => { curVid = v; playing = true; drawTheater(); drawFeatured(); jumpTo('builds'); } }));
-    [['Toggle dark/light', toggleTheme], ['Copy email', () => copy(DATA.profile.email, 'Email copied')], ['Pause / resume motion', () => { paused = !paused; document.body.toggleAttribute('data-still', paused); toast(paused ? 'Motion paused' : 'Motion on'); }]].filter(([n]) => has(n)).forEach(([n, fn]) => hits.push({ g: 'Actions', l: n, s: '', run: fn }));
-    sel = 0; let g = '', h = '';
+    [
+      ['Toggle dark / light', toggleTheme],
+      ['Copy email', () => copy(DATA.profile.email, 'Email copied')],
+      ['Copy GitHub link', () => copy('https://github.com/Tansir-Labib', 'GitHub link copied')],
+      ['Pause / resume motion', () => { paused = !paused; document.body.toggleAttribute('data-still', paused); toast(paused ? 'Motion paused' : 'Motion on'); }],
+      ...(q ? [['Rig', 'top'], ['Work', 'work'], ['Builds', 'builds'], ['Stack', 'stack'], ['Terminal', 'terminal'], ['About', 'about'], ['Contact', 'contact']].map(([n, id]) => [`${n} section`, () => jumpTo(id)]) : [])
+    ].filter(([n]) => has(n)).forEach(([n, fn]) => hits.push({ g: 'Shortcuts', l: n, s: '', run: fn }));
+
+    sel = 0;
+    let g = '', h = '<span id="cmdHl"></span>';
     hits.forEach((it, i) => {
-      if (it.g !== g) { g = it.g; h += `<div class="cmd-group">${esc(g)}</div>`; }
-      h += `<button type="button" class="cmd-item" data-ci="${i}" aria-selected="${i === 0}"><span>${esc(it.l)}</span><small>${esc(it.s)}</small></button>`;
+      if (it.g !== g) {
+        if (g) h += '</div>';
+        g = it.g;
+        h += `<p class="cmd-group">${esc(g)}</p><div class="${it.chip ? 'cmd-chips' : ''}">`;
+      }
+      h += `<button type="button" class="cmd-item" role="option" data-ci="${i}"><span>${esc(it.l)}</span>${it.s ? `<small>${esc(it.s)}</small>` : ''}</button>`;
     });
-    cmdL.innerHTML = h || `<p style="padding:14px;color:var(--mut);font:13px var(--font-mono)">No matches.</p>`;
-    $$('[data-ci]', cmdL).forEach(b => { const i = +b.dataset.ci; b.onpointermove = () => { sel = i; syncC(false); }; b.onclick = () => runC(i); });
+    cmdL.innerHTML = hits.length ? h + '</div>' : `<p style="padding:14px;color:var(--mut);font:13px var(--font-mono)">Nothing matches. Try “Python”, “Shuni”, or “5090”.</p>`;
+    $$('[data-ci]', cmdL).forEach(b => {
+      const i = +b.dataset.ci;
+      b.onpointermove = () => { if (sel !== i) { sel = i; syncC(false); } };
+      b.onclick = () => runC(i);
+    });
+    if (!paused) $$('p, div', cmdL).forEach((el, i) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: (first ? 120 : 0) + i * 25, easing: EASE, fill: 'backwards' }));
+    syncC(false);
   }
-  const syncC = sc => $$('[data-ci]', cmdL).forEach(b => { const on = +b.dataset.ci === sel; b.setAttribute('aria-selected', String(on)); if (on && sc) b.scrollIntoView({ block: 'nearest' }); });
-  const runC = i => { if (hits[i]) { cmdD.close(); hits[i].run(); } };
-  const openCmd = () => { if (cmdD.open || labDialog.open) return; cmdI.value = ''; listCmd(); cmdD.showModal(); cmdI.focus(); };
+
+  function syncC(scroll) {
+    const hl = $('#cmdHl');
+    if (!hl) return;
+    $$('[data-ci]', cmdL).forEach(b => {
+      const on = +b.dataset.ci === sel;
+      b.setAttribute('aria-selected', String(on));
+      if (on) {
+        hl.style.width = `${b.offsetWidth}px`;
+        hl.style.height = `${b.offsetHeight}px`;
+        hl.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+        if (scroll) b.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  }
+
+  const runC = i => { if (hits[i]) closeCmd(hits[i].run); };
   $('#openCmd').onclick = openCmd;
-  $('#cmdClose').onclick = () => cmdD.close();
-  cmdD.onclick = e => { if (e.target === cmdD) cmdD.close(); };
-  cmdI.oninput = listCmd;
+  $('#cmdClose').onclick = () => closeCmd();
+  cmdD.addEventListener('cancel', e => { e.preventDefault(); closeCmd(); });
+  cmdD.onclick = e => { if (e.target === cmdD) closeCmd(); };
+  cmdI.oninput = () => listCmd(false);
   cmdI.onkeydown = e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (hits.length) { sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; syncC(true); } }
     else if (e.key === 'Enter') { e.preventDefault(); runC(sel); }
   };
   addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdD.open ? cmdD.close() : openCmd(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdD.open ? closeCmd() : openCmd(); }
     else if (e.key === '/' && !/INPUT|TEXTAREA/.test(e.target.tagName) && !cmdD.open && !labDialog.open) { e.preventDefault(); openCmd(); }
   });
 
