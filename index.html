@@ -29,8 +29,8 @@
         <a href="#work" data-nav="work">Work</a>
         <a href="#builds" data-nav="builds">Builds</a>
         <a href="#stack" data-nav="stack">Stack</a>
-        <a href="#about" data-nav="about">About</a>
         <a href="#terminal" data-nav="terminal">Terminal</a>
+        <a href="#about" data-nav="about">About</a>
       </nav>
 
       <div class="header-actions">
@@ -60,7 +60,7 @@
           <div class="rig-stage" id="rigStage" aria-label="Interactive 3D PC assembly">
             <div class="rig-top-meta">
               <span id="rigStageLabel">01 / 06 — Mainboard</span>
-              <span id="rigAngleLabel">Drag to spin</span>
+              <span id="rigAngleLabel">↓ Scroll to assemble</span>
             </div>
 
             <div class="rig-model" id="rigModel"></div>
@@ -93,9 +93,9 @@
               <span class="loc-line">Dhaka, Bangladesh</span>
             </div>
             <h1 class="display-xl">Tansir<br>Labib<span class="red">.</span></h1>
-            <p class="hero-lead">I write software, secure systems, and build custom PCs. Scroll to watch one come together.</p>
+            <p class="hero-lead">Software, security &amp; custom PCs.</p>
             <div class="hero-actions">
-              <a class="btn btn-red" href="#work">See projects ↓</a>
+              <a class="btn btn-red" href="#work">Work ↓</a>
               <a class="btn btn-line" href="#contact">Contact ↗</a>
             </div>
           </div>
@@ -103,15 +103,15 @@
           <div class="ch">
             <span class="ch-idx">02 · Processor</span>
             <h2>Who I am</h2>
-            <p>Final-year computer science student at Daffodil International University. Spent a year leading custom PC builds at PC Builder Bangladesh.</p>
-            <a class="text-link" href="#about">Read background ↓</a>
+            <p>Final-year CSE at DIU. Ex-build lead, PC Builder Bangladesh.</p>
+            <a class="text-link" href="#about">About ↓</a>
           </div>
 
           <div class="ch">
             <span class="ch-idx">03 · Memory</span>
             <h2>What I use</h2>
-            <p>Python, C++, Dart, Kotlin, and C#. FastAPI, Flutter, OpenCV, Linux, and MikroTik.</p>
-            <a class="text-link" href="#stack">Full stack ↓</a>
+            <p>Python, C++, Dart, Kotlin, C#. FastAPI, Flutter, OpenCV, Linux, MikroTik.</p>
+            <a class="text-link" href="#stack">Stack ↓</a>
           </div>
 
           <div class="ch">
@@ -122,11 +122,11 @@
 
           <div class="ch ch-last">
             <span class="ch-idx">05–06 · Cooling &amp; Ports</span>
-            <h2>Builds &amp; contact</h2>
-            <p>27 PC build videos on camera and behind the scenes. Ready to talk software, systems, or hardware.</p>
+            <h2>Builds &amp; talk</h2>
+            <p>27 build videos. Open for software, systems &amp; PC work.</p>
             <div class="hero-actions">
-              <a class="btn btn-line" href="#builds">PC builds ↓</a>
-              <a class="btn btn-red" href="#contact">Get in touch ↗</a>
+              <a class="btn btn-line" href="#builds">Builds ↓</a>
+              <a class="btn btn-red" href="#contact">Contact ↗</a>
             </div>
           </div>
         </div>
@@ -139,7 +139,7 @@
         <div class="sec-head">
           <h2 class="display-lg">Selected<br>Work<span class="red">.</span></h2>
           <div class="work-side">
-            <p class="sec-note">Every project includes a working browser simulation and an architecture breakdown.</p>
+            <p class="sec-note">Live demos + architecture.</p>
             <div class="work-tools">
               <div class="view-switch" role="group" aria-label="View mode">
                 <button type="button" data-view="row" aria-pressed="true">Row index</button>
@@ -167,7 +167,7 @@
         <div class="sec-head">
           <h2 class="display-lg">PC<br>Builds<span class="red">.</span></h2>
           <div class="work-side">
-            <p class="sec-note">Built, planned, and project-managed — from compatibility and scripting to thumbnails and on-camera hosting.</p>
+            <p class="sec-note">Custom builds, compatibility, scripting &amp; hosting.</p>
             <span class="count-line" id="buildsCount">4 featured · 27 total</span>
           </div>
         </div>
@@ -181,7 +181,7 @@
 
         <details class="archive" id="archiveDrawer">
           <summary>
-            <span>All 23 more videos</span>
+            <span>More builds</span>
             <span class="archive-num" id="archiveCount">23 videos</span>
           </summary>
           <div class="archive-inner">
@@ -201,60 +201,13 @@
       <div class="container">
         <div class="sec-head">
           <h2 class="display-lg">Stack<span class="red">.</span></h2>
-          <p class="sec-note">Pick any tool to see which projects use it.</p>
+          <p class="sec-note">Tap a tool to trace projects.</p>
         </div>
 
         <div class="stack-cols" id="stackCols"></div>
 
         <div class="trace-bar" id="traceBar" role="status" aria-live="polite">
-          <span>No tool selected.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT: Calm Editorial 2-Column Split (Human, Understated Copy) -->
-    <section class="section section-about" id="about">
-      <div class="container">
-        <div class="sec-head">
-          <h2 class="display-lg">About<span class="red">.</span></h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-main">
-            <p class="about-copy">
-              Final-year computer science student at Daffodil International University in Dhaka. From May 2025 to May 2026, I led the build team at PC Builder Bangladesh — assembling flagship rigs, checking compatibility, and managing technical video guides.
-            </p>
-            <p class="about-copy muted">
-              I like work close to the machine: biometrics, Android internals, hypervisor security, Linux, networking, and custom watercooled hardware.
-            </p>
-
-            <div class="timeline">
-              <article class="tl-row">
-                <span class="tl-date">May 2025 — May 2026</span>
-                <h3>Head of Build Team &amp; Technical Executive</h3>
-                <p class="tl-org">PC Builder Bangladesh</p>
-                <p>Led custom PC assembly and hardware analysis, wrote technical breakdowns, and managed flagship build videos.</p>
-              </article>
-              <article class="tl-row">
-                <span class="tl-date">Final Year · BSc</span>
-                <h3>BSc in Computer Science &amp; Engineering</h3>
-                <p class="tl-org">Daffodil International University, Dhaka</p>
-                <p>Software engineering, biometrics, computer vision, networking, and systems security.</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="about-side">
-            <div class="intro-box">
-              <div class="intro-top">
-                <span>Hear it from me</span>
-                <a href="https://youtu.be/b039Th35NSk" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-              </div>
-              <div class="intro-frame" id="introFrame"></div>
-            </div>
-
-            <div class="next-list" id="nextList"></div>
-          </div>
+          <span>Select a tool.</span>
         </div>
       </div>
     </section>
@@ -264,7 +217,7 @@
       <div class="container">
         <div class="sec-head">
           <h2 class="display-lg">Terminal<span class="red">.</span></h2>
-          <p class="sec-note">Type <code>help</code>, <code>neofetch</code>, or <code>open chinho</code>. Tab autocompletes.</p>
+          <p class="sec-note"><code>help</code> · <code>neofetch</code> · <code>open chinho</code> · Tab</p>
         </div>
 
         <div class="term-window">
@@ -282,6 +235,47 @@
       </div>
     </section>
 
+    <!-- ABOUT: Moved to the bottom, ultra-concise & high-signal -->
+    <section class="section section-about" id="about">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="display-lg">About<span class="red">.</span></h2>
+          <p class="sec-note">Biometrics, Android internals, security, Linux &amp; watercooled PCs.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-main">
+            <div class="timeline" style="margin-top:0">
+              <article class="tl-row">
+                <span class="tl-date">May 2025 — May 2026</span>
+                <h3>Head of Build Team &amp; Technical Executive</h3>
+                <p class="tl-org">PC Builder Bangladesh</p>
+                <p>Custom assembly, compatibility checks, scripts &amp; flagship build videos.</p>
+              </article>
+              <article class="tl-row">
+                <span class="tl-date">Final Year · BSc</span>
+                <h3>BSc in Computer Science &amp; Engineering</h3>
+                <p class="tl-org">Daffodil International University, Dhaka</p>
+                <p>Biometrics, computer vision, networking &amp; systems security.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="about-side">
+            <div class="intro-box">
+              <div class="intro-top">
+                <span>Intro video</span>
+                <a href="https://youtu.be/b039Th35NSk" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+              </div>
+              <div class="intro-frame" id="introFrame"></div>
+            </div>
+
+            <div class="next-list" id="nextList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT: Bold Dark Statement Finale (Hex-inspired Minimal Conversion) -->
     <section class="section section-contact" id="contact">
       <div class="container">
@@ -289,7 +283,7 @@
           <div class="contact-grid">
             <div class="contact-left">
               <h2 class="display-xl">Let’s<br>talk<span class="red">.</span></h2>
-              <p class="contact-copy">Open to software roles, collaborations, and custom PC builds in Dhaka or remote.</p>
+              <p class="contact-copy">Software roles, collabs &amp; custom PC builds.</p>
 
               <div class="email-pill">
                 <span>tansir.labib@gmail.com</span>
@@ -342,6 +336,7 @@
         <a href="#work">Work</a>
         <a href="#builds">Builds</a>
         <a href="#stack">Stack</a>
+        <a href="#terminal">Terminal</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="#top" class="red">↑ Top</a>
