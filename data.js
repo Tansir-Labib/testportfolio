@@ -420,7 +420,7 @@ window.PORTFOLIO_DATA = {
       summary: "Led custom PC assembly and hardware analysis, wrote technical breakdowns, checked component compatibility, and project-managed flagship liquid-cooled and themed build videos."
     },
     {
-      period: "Final Year · BSc",
+      period: "Graduated · BSc",
       role: "BSc in Computer Science & Engineering",
       org: "Daffodil International University · Dhaka",
       summary: "Focused on software engineering, cancelable biometrics, computer vision, networking, and hypervisor-level systems security."
