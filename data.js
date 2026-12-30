@@ -21,7 +21,7 @@ window.PORTFOLIO_DATA = {
     "n": "Chinho",
     "k": "Biometric identity and HR system",
     "w": "Final year design project, 2026",
-    "d": "Face attendance on ordinary devices. It stores a replaceable 256-bit code, not face photos. I built the implementation: face processing, server, database, web console, Edge PC scanner and Android terminal.",
+    "d": "Face attendance using a replaceable 256-bit chaotic-map code instead of stored photos. FastAPI, PostgreSQL, React, Edge PC & Android.",
     "t": [
       "React",
       "Flutter",
@@ -102,7 +102,7 @@ window.PORTFOLIO_DATA = {
     "n": "Ransomware air-gap",
     "k": "Hypervisor-level detection",
     "w": "Security system, 2026",
-    "d": "Detects ransomware from outside the virtual machine, then cuts its network automatically.",
+    "d": "External hypervisor monitor that detects ransomware via Sysmon + ONNX and cuts VM networking.",
     "t": [
       "Sysmon",
       "ONNX",
@@ -136,7 +136,7 @@ window.PORTFOLIO_DATA = {
     "n": "Shuni — শুনি",
     "k": "Secure two-way Android call recorder",
     "w": "Open-source Android release · v1.2.2, 2026",
-    "d": "A Flutter and Kotlin call recorder for non-rooted Android phones. Uses Shizuku binders for two-way capture, survives Android 14 service restrictions, maps call locations, and locks recordings behind an invisible PIN and biometric unlock.",
+    "d": "Non-rooted Android two-way call recorder (Shizuku + Opus). GPS-mapped SQLite archive, invisible PIN & Drive backup.",
     "t": [
       "Flutter",
       "Dart",
@@ -429,18 +429,18 @@ window.PORTFOLIO_DATA = {
   goals: [
     {
       code: "01",
-      title: "Grow as a systems engineer",
-      desc: "Go deeper into systems programming, networking and security, and join a team that builds real infrastructure."
+      title: "Systems engineering",
+      desc: "Go deeper into networking, security & real infrastructure."
     },
     {
       code: "02",
-      title: "Take Chinho further",
-      desc: "Develop my final year project from a demo into a reliable biometric attendance system organisations can run daily."
+      title: "Scale Chinho",
+      desc: "Take the biometric demo into production."
     },
     {
       code: "03",
-      title: "Join software with hardware",
-      desc: "Build tools that make custom PCs easier to monitor, control, cool and trust at the system level."
+      title: "Software × hardware",
+      desc: "Tools to monitor, cool & control custom PCs."
     }
   ],
   inquiryPresets: [
